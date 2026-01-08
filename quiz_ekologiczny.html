@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Ekologiczny: Twój Ślad Węglowy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #99CCFF;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+        h1 {
+            color: #004d99;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .question-block {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .question-block h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .options label:hover {
+            background-color: #e0f7ff;
+        }
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #004d99;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #003366;
+        }
+        #result-container {
+            margin-top: 30px;
+            padding: 20px;
+            border-top: 2px solid #004d99;
+            background-color: #e6f7ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+        #result-container h2 {
+            color: #004d99;
+        }
+        #score-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #003366;
+        }
+        .polar-bear-note {
+            margin-top: 15px;
+            padding: 10px;
+            border: 2px solid #004d99;
+            background-color: #b3e5fc;
+            border-radius: 6px;
+            font-size: 0.95em;
+            color: #01579b;
+            text-align: left;
+        }
+        .call-to-action {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #004d99;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2em;
+            text-align: center;
+        }
+        .intro-note {
+            font-style: italic;
+            color: #007bff;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Quiz: Twój Ślad Węglowy a Topnienie Lodowców</h1>
+    <p class="intro-note">Odpowiedz na 15 pytań, aby sprawdzić, jak Twoje nawyki wpływają na środowisko i na szybkość topnienia lodu morskiego – kluczowego dla przetrwania niedźwiedzi polarnych.</p>
+
+    <form id="quiz-form">
+        <div class="question-block" data-points="1|2|3|0">
+            <h3>Pytanie 1 – Streaming: Jak często oglądasz filmy lub seriale online?</h3>
+            <div class="options">
+                <label><input type="radio" name="q1" value="1"> A) Kilka godzin dziennie</label>
+                <label><input type="radio" name="q1" value="2"> B) Kilka razy w tygodniu</label>
+                <label><input type="radio" name="q1" value="3"> C) Rzadko</label>
+                <label><input type="radio" name="q1" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="2|3|1|0">
+            <h3>Pytanie 2 – Telefon: Co robisz ze starym telefonem?</h3>
+            <div class="options">
+                <label><input type="radio" name="q2" value="2"> A) Leży w szufladzie</label>
+                <label><input type="radio" name="q2" value="3"> B) Oddaję do recyklingu</label>
+                <label><input type="radio" name="q2" value="1"> C) Wyrzucam do zwykłego kosza</label>
+                <label><input type="radio" name="q2" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+        
+        <div class="question-block" data-points="1|2|3|0">
+            <h3>Pytanie 3 – Zakupy online: Jak często robisz zakupy przez internet?</h3>
+            <div class="options">
+                <label><input type="radio" name="q3" value="1"> A) Bardzo często</label>
+                <label><input type="radio" name="q3" value="2"> B) Od czasu do czasu</label>
+                <label><input type="radio" name="q3" value="3"> C) Rzadko</label>
+                <label><input type="radio" name="q3" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|3|1|0">
+            <h3>Pytanie 4 – Ubrania: Co robisz, gdy znudzi Ci się ubranie?</h3>
+            <div class="options">
+                <label><input type="radio" name="q4" value="1"> A) Wyrzucam</label>
+                <label><input type="radio" name="q4" value="3"> B) Oddaję lub sprzedaję</label>
+                <label><input type="radio" name="q4" value="1"> C) Kupuję nowe bez zastanowienia</label>
+                <label><input type="radio" name="q4" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="3|1|2|0">
+            <h3>Pytanie 5 – Jedzenie: Co robisz z resztkami jedzenia?</h3>
+            <div class="options">
+                <label><input type="radio" name="q5" value="3"> A) Zjadam później</label>
+                <label><input type="radio" name="q5" value="1"> B) Wyrzucam</label>
+                <label><input type="radio" name="q5" value="2"> C) Czasem zjadam, czasem wyrzucam</label>
+                <label><input type="radio" name="q5" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|2|3|0">
+            <h3>Pytanie 6 – Woda: Jak długo bierzesz prysznic?</h3>
+            <div class="options">
+                <label><input type="radio" name="q6" value="1"> A) Dłużej niż 10 minut</label>
+                <label><input type="radio" name="q6" value="2"> B) Około 5–10 minut</label>
+                <label><input type="radio" name="q6" value="3"> C) Bardzo krótko</label>
+                <label><input type="radio" name="q6" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|3|2|0">
+            <h3>Pytanie 7 – Temperatura: Co robisz, gdy w domu jest za zimno?</h3>
+            <div class="options">
+                <label><input type="radio" name="q7" value="1"> A) Zwiększam ogrzewanie</label>
+                <label><input type="radio" name="q7" value="3"> B) Zakładam dodatkową warstwę</label>
+                <label><input type="radio" name="q7" value="2"> C) Nie zwracam uwagi</label>
+                <label><input type="radio" name="q7" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|3|2|0">
+            <h3>Pytanie 8 – Nawigacja: Jak jeździsz samochodem?</h3>
+            <div class="options">
+                <label><input type="radio" name="q8" value="1"> A) Dynamicznie, bez zastanowienia</label>
+                <label><input type="radio" name="q8" value="3"> B) Staram się jeździć płynnie</label>
+                <label><input type="radio" name="q8" value="2"> C) Zawsze wybieram najkrótszą trasę</label>
+                <label><input type="radio" name="q8" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|3|2|0">
+            <h3>Pytanie 9 – Reklamy: Co robisz, gdy widzisz reklamę nowego produktu?</h3>
+            <div class="options">
+                <label><input type="radio" name="q9" value="1"> A) Często kupuję impulsywnie</label>
+                <label><input type="radio" name="q9" value="3"> B) Zastanawiam się, czy naprawdę potrzebuję</label>
+                <label><input type="radio" name="q9" value="2"> C) Ignoruję</label>
+                <label><input type="radio" name="q9" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|2|3|0">
+            <h3>Pytanie 10 – Oświetlenie: Co robisz, wychodząc z pokoju?</h3>
+            <div class="options">
+                <label><input type="radio" name="q10" value="1"> A) Zostawiam zapalone światło</label>
+                <label><input type="radio" name="q10" value="2"> B) Czasem gaszę</label>
+                <label><input type="radio" name="q10" value="3"> C) Zawsze gaszę</label>
+                <label><input type="radio" name="q10" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|2|3|0">
+            <h3>Pytanie 11 – Dostawy: Jak wybierasz dostawę zakupów online?</h3>
+            <div class="options">
+                <label><input type="radio" name="q11" value="1"> A) Ekspresową</label>
+                <label><input type="radio" name="q11" value="2"> B) Standardową</label>
+                <label><input type="radio" name="q11" value="3"> C) Odbiór osobisty</label>
+                <label><input type="radio" name="q11" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|2|3|0">
+            <h3>Pytanie 12 – Media społecznościowe: Jak reagujesz na treści o klimacie?</h3>
+            <div class="options">
+                <label><input type="radio" name="q12" value="1"> A) Przewijam dalej</label>
+                <label><input type="radio" name="q12" value="2"> B) Czytam, ale nie reaguję</label>
+                <label><input type="radio" name="q12" value="3"> C) Udostępniam lub komentuję</label>
+                <label><input type="radio" name="q12" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|3|2|0">
+            <h3>Pytanie 13 – Sprzęt: Co robisz, gdy sprzęt się zepsuje?</h3>
+            <div class="options">
+                <label><input type="radio" name="q13" value="1"> A) Kupuję nowy</label>
+                <label><input type="radio" name="q13" value="3"> B) Sprawdzam, czy da się naprawić</label>
+                <label><input type="radio" name="q13" value="2"> C) Odkładam i nie używam</label>
+                <label><input type="radio" name="q13" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|3|2|0">
+            <h3>Pytanie 14 – Podróże: Jak planujesz wakacje?</h3>
+            <div class="options">
+                <label><input type="radio" name="q14" value="1"> A) Kieruję się ceną i wygodą</label>
+                <label><input type="radio" name="q14" value="3"> B) Biorę pod uwagę wpływ na środowisko</label>
+                <label><input type="radio" name="q14" value="2"> C) Rzadko podróżuję</label>
+                <label><input type="radio" name="q14" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <div class="question-block" data-points="1|2|3|0">
+            <h3>Pytanie 15 – Przekonanie: Które zdanie jest Ci najbliższe?</h3>
+            <div class="options">
+                <label><input type="radio" name="q15" value="1"> A) „Jedna osoba nic nie zmieni”</label>
+                <label><input type="radio" name="q15" value="2"> B) „Każdy ma mały wpływ”</label>
+                <label><input type="radio" name="q15" value="3"> C) „Małe wybory wielu ludzi mają ogromne znaczenie”</label>
+                <label><input type="radio" name="q15" value="0"> D) Nie dotyczy / Inne</label>
+            </div>
+        </div>
+
+        <button type="submit">Oblicz Wynik</button>
+    </form>
+
+    <div id="result-container" style="display:none;">
+        <h2>Twój Wynik</h2>
+        <p id="score-text"></p>
+        <p id="interpretation"></p>
+        
+        <div id="polar-bear-dynamic-note" class="polar-bear-note">
+        </div>
+
+        <p>Maksymalny możliwy wynik to 45 punktów.</p>
+        
+        <div class="call-to-action">
+            Pamiętaj: Już DZIŚ możesz zmienić swoje nawyki. Twoje małe wybory mają REALNY wpływ na globalny klimat. Zrób to dla przyszłości planety!
+        </div>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById('quiz-form').addEventListener('submit', function(event) {
+        event.preventDefault(); 
+        
+        let totalScore = 0;
+
+        for (let i = 1; i <= 15; i++) {
+            const questionName = 'q' + i;
+            const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+            
+            if (selectedOption) {
+                totalScore += parseInt(selectedOption.value);
+            }
+        }
+        
+        const resultContainer = document.getElementById('result-container');
+        const scoreText = document.getElementById('score-text');
+        const interpretation = document.getElementById('interpretation');
+        const polarBearNote = document.getElementById('polar-bear-dynamic-note');
+        
+        scoreText.textContent = `Zdobyłeś ${totalScore} punktów.`;
+
+        let resultMessage = '';
+        let bearImpactMessage = '';
+
+        if (totalScore >= 38) {
+            resultContainer.style.backgroundColor = '#dbe9ff'; 
+            resultMessage = '<h3>Poziom 1: Świadomy Ekologicznie</h3><p>Twój styl życia generuje najmniejszy potencjalny ślad węglowy. Aktywnie przyczyniasz się do ochrony środowiska, co ma pozytywny wpływ na walkę z globalnym ociepleniem i topnieniem lodowców. Świetna robota!</p>';
+            bearImpactMessage = '<p><strong>Świetnie!</strong> Twój niski ślad węglowy jest najlepszą obroną dla Arktyki. Twoje świadome wybory bezpośrednio pomagają spowolnić topnienie lodu morskiego - kluczowego miejsca polowań i życia niedźwiedzi polarnych.</p>';
+        
+        } else if (totalScore >= 25) {
+            resultContainer.style.backgroundColor = '#ffe0b2'; 
+            resultMessage = '<h3>Poziom 2: Umiarkowany</h3><p>Jesteś świadomy ekologicznie, ale pewne nawyki podyktowane wygodą podwyższają Twój ślad. Masz duży potencjał do redukcji emisji - zastanów się nad oszczędzaniem energii i redukcją marnotrawstwa.</p>';
+            bearImpactMessage = '<p><strong>Pamiętaj:</strong> Każda zaoszczędzona kilowatogodzina i uniknięcie marnowania żywności zmniejsza globalne ocieplenie. Zwiększenie Twojej świadomości przełoży się na większe szanse na stabilne środowisko dla niedźwiedzi polarnych.</p>';
+        
+        } else if (totalScore >= 1) {
+            resultContainer.style.backgroundColor = '#ffcdd2'; 
+            resultMessage = '<h3>Poziom 3: Wysoki Ślad</h3><p>Wiele Twoich codziennych wyborów może nieświadomie przyczyniać się do znacznego śladu węglowego. Warto przeanalizować nawyki związane z energią, zakupami i marnotrawstwem, aby zmniejszyć swój wpływ na środowisko i klimat.</p>';
+            bearImpactMessage = '<p><strong>Potrzebne działanie!</strong> Twój obecny styl życia ma potencjał, aby znacząco przyczyniać się do emisji gazów cieplarnianych. To niestety prowadzi do szybszego topnienia lodu, co jest głównym zagrożeniem dla życia i przetrwania niedźwiedzi polarnych. Zmień to!</p>';
+            
+        } else {
+            resultContainer.style.backgroundColor = '#f4f4f9';
+            resultMessage = '<p>Proszę odpowiedzieć na przynajmniej kilka pytań, aby obliczyć wynik.</p>';
+            bearImpactMessage = ''; 
+        }
+
+        interpretation.innerHTML = resultMessage;
+        polarBearNote.innerHTML = bearImpactMessage;
+        resultContainer.style.display = 'block';
+    });
+</script>
+
+</body>
+</html>
